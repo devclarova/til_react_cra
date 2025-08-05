@@ -1,74 +1,42 @@
-import { useContext } from "react";
-import {
-  EmotionContext,
-  EmotionContextProvider,
-} from "./contexts/EmotionContext";
-
-function Emotion() {
-  const { emotion, dispatch, isSelected, setIsSelected } =
-    useContext(EmotionContext);
-  const bgColors = {
-    happy: "#fd8eff",
-    sad: "#5560ff",
-    angry: "#ff6969",
-  };
-  const message = {
-    happy: "지금 나는 😁 행복해요!",
-    sad: "지금 나는 😢 슬퍼요...",
-    angry: "지금 나는 🤬 화났어요!",
-  };
-  return (
-    <div
-      style={{
-        backgroundColor: bgColors[emotion],
-        height: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-        transition: "0.3s",
-      }}
-    >
-      <h1>오늘의 기분 등록하기</h1>
-      <h2>{message[emotion]}</h2>
-      <div>
-        <button
-          disabled={isSelected}
-          onClick={() => {
-            dispatch({ type: "HAPPY" });
-            setIsSelected(true);
-          }}
-        >
-          😁
-        </button>
-        <button
-          disabled={isSelected}
-          onClick={() => {
-            dispatch({ type: "SAD" });
-            setIsSelected(true);
-          }}
-        >
-          😢
-        </button>
-        <button
-          disabled={isSelected}
-          onClick={() => {
-            dispatch({ type: "ANGRY" });
-            setIsSelected(true);
-          }}
-        >
-          🤬
-        </button>
-      </div>
-    </div>
-  );
-}
+import AddressForm from "./components/AddressForm";
+import CounterSample from "./components/CounterSample";
+import NickNameForm from "./components/NickNameForm";
+import useBoolean from "./hooks/useBoolean";
+import useMessage from "./hooks/useMessage";
+import { useTitle } from "./hooks/useTitle";
+import useWindowSize from "./hooks/useWindowSize";
 
 function App() {
+  // js 자리
+  useTitle("첫화면");
+  const { value, toggle, setTrue, setFalse } = useBoolean();
+  const showMessage = useMessage();
+  const { width, height } = useWindowSize();
+  // jsx 자리
   return (
-    <EmotionContextProvider>
-      <Emotion />
-    </EmotionContextProvider>
+    <div>
+      <div>
+        <CounterSample />
+      </div>
+      <div>
+        <h2>테마적용 {value ? "Black" : "White"}</h2>
+        <button onClick={toggle}>테마토글</button>
+        <button onClick={setTrue}>테마적용</button>
+        <button onClick={setFalse}>테마해제</button>
+      </div>
+      <div>
+        <button onClick={() => showMessage("반가워요")}>메시지 출력하기</button>
+      </div>
+      <div>
+        <h2>화면 너비 : {width}</h2>
+        <h2>화면 높이 : {height}</h2>
+      </div>
+      <div>
+        <h2>입력창 처리</h2>
+        <NickNameForm></NickNameForm>
+        <AddressForm></AddressForm>
+      </div>
+    </div>
   );
 }
 
